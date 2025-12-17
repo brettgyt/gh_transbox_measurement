@@ -1,0 +1,106 @@
+"""
+Configuration file for Temperature, Humidity & Soil Moisture Logger
+Copy this file to config.py and edit the settings
+
+IMPORTANT: config.py contains sensitive credentials and is excluded from git
+"""
+
+# ===== LOGGING SETTINGS =====
+
+# How often to take readings (in seconds)
+# 300 = 5 minutes, 600 = 10 minutes, 60 = 1 minute, 5 = 5 seconds
+LOG_INTERVAL_SECONDS = 180  # 3 minutes for production
+
+# CSV filename on CIRCUITPY drive
+CSV_FILENAME = "/data_log.csv"
+
+
+# ===== LUX SENSOR SETTINGS =====
+
+# Set to True to enable TSL2561 lux sensor
+LUX_SENSOR_ENABLED = True
+
+
+# ===== SOIL MOISTURE SENSOR SETTINGS =====
+
+# Set to True to enable soil moisture sensor
+SOIL_SENSOR_ENABLED = True
+
+# Sensor type: "YL69" or "CAPACITIVE"
+# YL69: Resistive sensor (corrodes over time, higher values = drier)
+# CAPACITIVE: Capacitive v1.2 sensor (no corrosion, typically lower values = drier)
+SOIL_SENSOR_TYPE = "CAPACITIVE"  # Change to "YL69" if using resistive sensor
+
+# Analog pin for soil moisture sensor (e.g., "A0", "A1", "A2", "A3", "A4", "A5")
+SOIL_SENSOR_PIN = "A0"
+
+# Calibration values for soil moisture percentage calculation
+# You need to calibrate these values for your specific sensor:
+# 1. Insert sensor in completely DRY soil/air and note the raw value
+# 2. Insert sensor in completely WET soil/water and note the raw value (don't submerge past the line!)
+# 3. Update these values accordingly
+
+# Default values for YL-69 (resistive sensor)
+# YL-69: HIGHER values when DRY, LOWER values when WET
+SOIL_DRY_VALUE_YL69 = 45000   # Raw ADC value when sensor is in dry air
+SOIL_WET_VALUE_YL69 = 15000   # Raw ADC value when sensor is in water
+
+# Default values for Capacitive v1.2 sensor
+# Capacitive: LOWER values when DRY, HIGHER values when WET (opposite of YL-69!)
+SOIL_DRY_VALUE_CAPACITIVE = 45000   # Raw ADC value when sensor is in dry air (calibrate this!)
+SOIL_WET_VALUE_CAPACITIVE = 22000   # Raw ADC value when sensor is in water (calibrate this!)
+
+# Auto-select values based on sensor type
+if SOIL_SENSOR_TYPE == "YL69":
+    SOIL_DRY_VALUE = SOIL_DRY_VALUE_YL69
+    SOIL_WET_VALUE = SOIL_WET_VALUE_YL69
+else:  # CAPACITIVE
+    SOIL_DRY_VALUE = SOIL_DRY_VALUE_CAPACITIVE
+    SOIL_WET_VALUE = SOIL_WET_VALUE_CAPACITIVE
+
+
+# ===== WIFI SETTINGS =====
+
+# Set to True to enable WiFi and cloud upload
+# Set to False to only log locally to CSV
+WIFI_ENABLED = True
+
+# WiFi credentials (only used if WIFI_ENABLED = True)
+WIFI_SSID = "YOUR_WIFI_SSID"
+WIFI_PASSWORD = "YOUR_WIFI_PASSWORD"
+
+# NTP (Network Time Protocol) settings
+NTP_ENABLED = True  # Set to False to disable time sync
+NTP_SERVER = "pool.ntp.org"
+NTP_TIMEZONE_OFFSET = -7  # Hours from UTC (e.g., -7 for MST, -8 for PST)
+
+# Optional: Cloud upload endpoint (only used if WIFI_ENABLED = True)
+# Leave empty ("") to disable cloud uploads
+# Example: "https://your-server.com/api/log"
+UPLOAD_ENDPOINT = ""
+
+# ===== ADAFRUIT IO SETTINGS =====
+
+# Set to True to enable Adafruit IO cloud logging
+ADAFRUIT_IO_ENABLED = True
+
+# Adafruit IO credentials
+# Get your key at https://io.adafruit.com -> "My Key"
+ADAFRUIT_IO_USERNAME = "YOUR_AIO_USERNAME"
+ADAFRUIT_IO_KEY = "YOUR_AIO_KEY"
+
+# Feed names on Adafruit IO (will be created automatically if they don't exist)
+AIO_FEED_TEMPERATURE = "temperature"
+AIO_FEED_HUMIDITY = "humidity"
+AIO_FEED_LUX = "lux"
+AIO_FEED_SOIL = "soil"
+
+
+# ===== ADVANCED SETTINGS =====
+
+# Sensor heater (helps with accuracy in high humidity)
+# Usually not needed for normal operation
+SENSOR_HEATER_ENABLED = False
+
+# Enable debug output
+DEBUG_MODE = True

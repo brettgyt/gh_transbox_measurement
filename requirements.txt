@@ -1,0 +1,60 @@
+# CircuitPython Library Requirements
+# Download from: https://circuitpython.org/libraries
+#
+# Copy these to the 'lib' folder on your CIRCUITPY drive
+
+# === REQUIRED FOR BASIC OPERATION ===
+# SHT31 Temperature & Humidity Sensor
+adafruit_sht31d.mpy
+adafruit_bus_device/
+
+
+# === REQUIRED ONLY IF WiFi IS ENABLED ===
+# WiFi functionality via ESP32
+adafruit_esp32spi/
+adafruit_requests.mpy
+
+
+# === OPTIONAL LIBRARIES ===
+# Uncomment if you want to add these features:
+
+# NTP time sync (requires WiFi)
+# adafruit_ntp.mpy
+
+# MQTT for IoT messaging (requires WiFi)
+# adafruit_minimqtt/
+
+# SD card storage (if you add an SD card breakout)
+# adafruit_sdcard.mpy
+
+# Display support (if you add an LCD/OLED)
+# adafruit_displayio_ssd1306.mpy  # For OLED displays
+# adafruit_character_lcd/         # For character LCD displays
+
+
+# ================================================
+# INSTALLATION INSTRUCTIONS
+# ================================================
+#
+# 1. Download the CircuitPython Library Bundle:
+#    https://circuitpython.org/libraries
+#    Choose the bundle matching your CircuitPython version
+#
+# 2. Extract the downloaded .zip file
+#
+# 3. Copy the required libraries from the 'lib' folder
+#    in the bundle to the 'lib' folder on your CIRCUITPY drive
+#
+# 4. For .mpy files: Copy the file directly
+#    For folders: Copy the entire folder
+#
+# Example structure on CIRCUITPY drive:
+#   CIRCUITPY/
+#   ├── code.py
+#   ├── config.py
+#   ├── data_log.csv (created automatically)
+#   └── lib/
+#       ├── adafruit_sht31d.mpy
+#       ├── adafruit_bus_device/
+#       ├── adafruit_esp32spi/  (only if WiFi enabled)
+#       └── adafruit_requests.mpy  (only if WiFi enabled)
